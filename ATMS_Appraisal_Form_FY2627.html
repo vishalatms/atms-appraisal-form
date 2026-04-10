@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATMS | Self Assessment Form FY 2026-27</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2E5A;
+    --magenta: #C0176B;
+    --red: #E8303A;
+    --yellow: #F5C518;
+    --navy-light: #243a6e;
+    --bg: #F4F6FB;
+    --white: #ffffff;
+    --card: #ffffff;
+    --border: #DDE3F0;
+    --text: #1A2E5A;
+    --subtext: #5A6A8A;
+    --success: #1a7a3a;
+    --input-bg: #F8F9FD;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(26,46,90,0.09);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 28px 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .header-stripe {
+    display: flex;
+    height: 6px;
+  }
+  .header-stripe span { flex: 1; }
+  .stripe-navy { background: var(--navy-light); }
+  .stripe-magenta { background: var(--magenta); }
+  .stripe-red { background: var(--red); }
+  .stripe-yellow { background: var(--yellow); }
+
+  .atms-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #F5C518 0%, #E8303A 40%, #C0176B 70%, #1A2E5A 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: white; font-size: 14px; letter-spacing: -1px;
+  }
+  .logo-text { font-family: 'DM Serif Display', serif; color: white; font-size: 22px; letter-spacing: 1px; }
+  .logo-tag { color: rgba(255,255,255,0.5); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    color: white;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    font-weight: 300;
+  }
+  .header-bg-shape {
+    position: absolute;
+    right: -40px; top: -30px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .header-bg-shape2 {
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 160px; height: 160px;
+    background: rgba(192,23,107,0.12);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  /* ── Form container ── */
+  .form-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 16px 0;
+  }
+
+  /* ── Section card ── */
+  .section-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .section-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-badge {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+  .badge-navy { background: var(--navy); }
+  .badge-magenta { background: var(--magenta); }
+  .badge-red { background: var(--red); }
+  .badge-yellow { background: var(--yellow); color: #1A2E5A; }
+  .badge-green { background: var(--success); }
+
+  .section-title {
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    letter-spacing: 0.3px;
+  }
+  .section-subtitle {
+    font-size: 11px; color: var(--subtext); margin-top: 1px;
+  }
+  .section-body { padding: 20px 24px; }
+
+  /* ── Role badge strip ── */
+  .role-tags { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .role-tag {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.8px;
+    padding: 3px 8px; border-radius: 20px; text-transform: uppercase;
+  }
+  .tag-all { background: #EEF1FA; color: var(--navy); }
+  .tag-am { background: #FDE8F3; color: var(--magenta); }
+  .tag-mgr { background: #FEF0D0; color: #8B6000; }
+
+  /* ── Fields ── */
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 13px; font-weight: 500; color: var(--navy);
+    margin-bottom: 7px;
+    line-height: 1.4;
+  }
+  label .req { color: var(--red); margin-left: 2px; }
+  label .hint {
+    display: block;
+    font-size: 11px; font-weight: 400; color: var(--subtext);
+    margin-top: 2px;
+  }
+
+  input[type="text"], input[type="number"], input[type="date"],
+  select, textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(26,46,90,0.08);
+    background: white;
+  }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A6A8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  /* ── Rating stars ── */
+  .star-rating { display: flex; gap: 6px; align-items: center; }
+  .star-rating input[type="radio"] { display: none; }
+  .star-rating label {
+    font-size: 24px; cursor: pointer; color: #d0d5e8;
+    margin: 0; padding: 0; line-height: 1;
+    transition: color 0.15s, transform 0.1s;
+  }
+  .star-rating label:hover,
+  .star-rating input[type="radio"]:checked ~ label,
+  .star-rating label:hover ~ label { color: var(--yellow); }
+  .star-rating { flex-direction: row-reverse; }
+  .star-rating label:hover,
+  .star-rating label:hover ~ label,
+  .star-rating input[type="radio"]:checked ~ label { color: var(--yellow); }
+  .star-rating input[type="radio"]:checked + label { color: var(--yellow); }
+
+  /* Custom 5-star using flexbox trick */
+  .stars-wrap { display: flex; flex-direction: row-reverse; gap: 4px; width: fit-content; }
+  .stars-wrap input { display: none; }
+  .stars-wrap label {
+    font-size: 26px; cursor: pointer;
+    color: #CBD2E8; margin: 0;
+    transition: color 0.15s, transform 0.12s;
+  }
+  .stars-wrap label:hover { transform: scale(1.15); }
+  .stars-wrap input:checked ~ label,
+  .stars-wrap label:hover,
+  .stars-wrap label:hover ~ label { color: var(--yellow); }
+  .stars-wrap input:checked ~ label { color: var(--yellow); }
+  .star-label { font-size: 11px; color: var(--subtext); margin-top: 5px; }
+
+  /* ── Attendance table ── */
+  .attendance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .att-cell label { font-size: 11px; color: var(--subtext); font-weight: 500; margin-bottom: 5px; }
+  .att-cell input { text-align: center; }
+
+  /* ── GST Sessions table ── */
+  .sessions-table { width: 100%; border-collapse: collapse; }
+  .sessions-table th {
+    background: var(--navy); color: white;
+    font-size: 11px; font-weight: 600;
+    padding: 9px 12px; text-align: left;
+  }
+  .sessions-table td { padding: 6px 4px; vertical-align: top; }
+  .sessions-table tr:nth-child(even) td { background: var(--input-bg); }
+  .sessions-table input { font-size: 12px; padding: 7px 10px; }
+  .add-row-btn {
+    margin-top: 8px;
+    background: none; border: 1.5px dashed var(--border);
+    color: var(--subtext); font-size: 12px;
+    padding: 7px 16px; border-radius: 8px;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; width: 100%;
+  }
+  .add-row-btn:hover { border-color: var(--navy); color: var(--navy); background: var(--input-bg); }
+
+  /* ── Capacity grid (AM) ── */
+  .capacity-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .cap-cell label { font-size: 11px; color: var(--subtext); font-weight: 500; }
+
+  /* ── Progress indicator ── */
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .progress-bar-bg {
+    flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--navy), var(--magenta));
+    border-radius: 3px; width: 0%; transition: width 0.4s ease;
+  }
+  .progress-label { font-size: 12px; color: var(--subtext); white-space: nowrap; }
+
+  /* ── Role selector ── */
+  .role-selector { display: flex; gap: 10px; flex-wrap: wrap; }
+  .role-option { flex: 1; min-width: 160px; }
+  .role-option input[type="radio"] { display: none; }
+  .role-option label {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 10px; border-radius: 10px;
+    border: 2px solid var(--border);
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    color: var(--subtext); background: var(--input-bg);
+    transition: all 0.2s; text-align: center;
+    margin: 0;
+  }
+  .role-option label span { font-size: 22px; margin-bottom: 5px; }
+  .role-option input:checked + label {
+    border-color: var(--navy); background: white;
+    color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(26,46,90,0.1);
+  }
+
+  /* ── Section visibility ── */
+  .am-section, .mgr-section { display: none; }
+
+  /* ── Submit button ── */
+  .submit-wrap { text-align: center; margin-top: 28px; }
+  .submit-btn {
+    background: var(--navy);
+    color: white; border: none;
+    padding: 16px 52px; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.3px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(26,46,90,0.25);
+  }
+  .submit-btn:hover { background: var(--navy-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,46,90,0.3); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { background: var(--subtext); cursor: not-allowed; transform: none; }
+
+  /* ── Success state ── */
+  .success-screen {
+    display: none;
+    text-align: center; padding: 60px 24px;
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .success-icon { font-size: 56px; margin-bottom: 16px; }
+  .success-screen h2 { font-family: 'DM Serif Display', serif; color: var(--navy); font-size: 26px; margin-bottom: 8px; }
+  .success-screen p { color: var(--subtext); font-size: 14px; }
+
+  /* ── Error ── */
+  .error-msg { color: var(--red); font-size: 11px; margin-top: 4px; display: none; }
+  input.invalid, select.invalid, textarea.invalid { border-color: var(--red) !important; }
+
+  /* ── Divider ── */
+  .field-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+  /* ── Two col ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) {
+    .two-col { grid-template-columns: 1fr; }
+    .attendance-grid { grid-template-columns: 1fr 1fr; }
+    .capacity-grid { grid-template-columns: 1fr 1fr; }
+    .header h1 { font-size: 22px; }
+  }
+
+  /* ── Tooltip ── */
+  .tooltip {
+    display: inline-block; width: 15px; height: 15px;
+    background: var(--border); color: var(--subtext);
+    border-radius: 50%; font-size: 10px; font-weight: 700;
+    text-align: center; line-height: 15px;
+    cursor: help; margin-left: 5px;
+    position: relative;
+  }
+
+  /* ── AM capacity highlight ── */
+  .capacity-result {
+    background: linear-gradient(135deg, #EEF1FA, #FDE8F3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--navy);
+  }
+  .capacity-result strong { color: var(--magenta); }
+
+  /* ── Manager skills grid ── */
+  .mgr-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .mgr-skills { grid-template-columns: 1fr; } }
+
+  .skill-card {
+    border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 14px; background: var(--input-bg);
+  }
+  .skill-card-label { font-size: 12px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+
+  /* ── Sales table ── */
+  .sales-table { width: 100%; border-collapse: collapse; }
+  .sales-table th { background: var(--magenta); color: white; font-size: 11px; padding: 9px 12px; text-align: left; }
+  .sales-table td { padding: 6px 4px; }
+  .sales-table tr:nth-child(even) td { background: var(--input-bg); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-bg-shape"></div>
+  <div class="header-bg-shape2"></div>
+  <div class="header-inner">
+    <div class="atms-logo">
+      <div class="logo-icon">atms</div>
+      <div>
+        <div class="logo-text">atms</div>
+        <div class="logo-tag">Tax · Legal · CFO · Audit · Wealth</div>
+      </div>
+    </div>
+    <h1>Self Assessment Form<br>FY 2026–27</h1>
+    <p>Indirect Taxation (GST) Practice &nbsp;·&nbsp; Performance Review</p>
+  </div>
+  <div class="header-stripe">
+    <span class="stripe-navy"></span>
+    <span class="stripe-magenta"></span>
+    <span class="stripe-red"></span>
+    <span class="stripe-yellow"></span>
+  </div>
+</div>
+
+<div class="form-wrap">
+
+  <!-- Progress -->
+  <div class="progress-bar-wrap">
+    <span class="progress-label" id="progressLabel">0% complete</span>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+  </div>
+
+  <!-- Success screen (hidden initially) -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✅</div>
+    <h2>Form Submitted Successfully!</h2>
+    <p>Your self-assessment for FY 2026–27 has been recorded.<br>CA Vishal K Singh will review your submission shortly.</p>
+  </div>
+
+  <form id="appraisalForm" novalidate>
+
+    <!-- ══ SECTION A: Identity ══ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-badge badge-navy">A</div>
+        <div>
+          <div class="section-title">Employment Details</div>
+          <div class="section-subtitle">Basic information about you</div>
+        </div>
+        <div class="role-tags"><span class="role-tag tag-all">All Levels</span></div>
+      </div>
+      <div class="section-body">
+        <div class="two-col">
+          <div class="field">
+            <label>Employee Name <span class="req">*</span></label>
+            <input type="text" name="Employee Name" id="empName" placeholder="Full name" required>
+            <div class="error-msg" id="err-empName">Please enter your name</div>
+          </div>
+          <div class="field">
+            <label>Employee Code</label>
+            <input type="text" name="Employee Code" placeholder="e.g. ATMS-012">
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Date of Joining <span class="req">*</span></label>
+            <input type="date" name="Date of Joining" required>
+          </div>
+          <div class="field">
+            <label>Department <span class="req">*</span></label>
+            <select name="Department" required>
+              <option value="">Select department</option>
+              <option>GST</option>
+              <option>Audit</option>
+              <option>CFO Service</option>
+              <option>Direct Tax (DT)</option>
+              <option>Outsource</option>
+              <option>Tech</option>
+              <option>ROC</option>
+              <option>Wealth Management</option>
+              <option>Advisors</option>
+              <option>Functional Department</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Role selector -->
+        <div class="field" style="margin-top:4px">
+          <label>Your Level <span class="req">*</span>
+            <span class="hint">This controls which sections are shown to you</span>
+          </label>
+          <div class="role-selector">
+            <div class="role-option">
+              <input type="radio" name="Level" id="levelAssoc" value="Associate" required>
+              <label for="levelAssoc"><span>👤</span>Associate</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="Level" id="levelAM" value="AM">
+              <label for="levelAM"><span>👥</span>Assistant Manager (AM)</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="Level" id="levelMgr" value="Manager">
+              <label for="levelMgr"><span>🏆</span>Manager</label>
+            </div>
+          </div>
+          <div class="error-msg" id="err-level">Please select your level</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION B: Common (All Levels) ══ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-badge badge-magenta">B</div>
+        <div>
+          <div class="section-title">Core Assessment</div>
+          <div class="section-subtitle">Applicable to all team members</div>
+        </div>
+        <div class="role-tags"><span class="role-tag tag-all">All Levels</span></div>
+      </div>
+      <div class="section-body">
+
+        <!-- B1: Attendance -->
+        <div class="field">
+          <label>B1. Attendance & Reliability <span class="req">*</span>
+            <span class="hint">Working days in FY 2026-27 (April 2026 – March 2027)</span>
+          </label>
+          <div class="attendance-grid">
+            <div class="att-cell">
+              <label>Total Working Days</label>
+              <input type="number" name="Total Working Days" placeholder="e.g. 250" min="1" max="365">
+            </div>
+            <div class="att-cell">
+              <label>Days Present</label>
+              <input type="number" name="Days Present" id="daysPresent" placeholder="e.g. 240" min="1" max="365">
+            </div>
+            <div class="att-cell">
+              <label>Days Absent / Leave</label>
+              <input type="number" name="Days Absent" id="daysAbsent" placeholder="e.g. 10" min="0">
+            </div>
+          </div>
+          <div style="margin-top:8px">
+            <label>Any pattern of late arrivals or early departures? Please mention.</label>
+            <textarea name="Attendance Remarks" rows="2" placeholder="e.g. Always on time / 3 instances of late arrival due to..."></textarea>
+          </div>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- B2: Client Satisfaction -->
+        <div class="field">
+          <label>B2. Client Satisfaction <span class="req">*</span>
+            <span class="hint">How well did you handle client interactions this year?</span>
+          </label>
+          <div style="margin-bottom:10px">
+            <label>Rate your overall client satisfaction score</label>
+            <div class="stars-wrap" id="stars-clientsat">
+              <input type="radio" name="Client Satisfaction Rating" id="csr5" value="5"><label for="csr5">★</label>
+              <input type="radio" name="Client Satisfaction Rating" id="csr4" value="4"><label for="csr4">★</label>
+              <input type="radio" name="Client Satisfaction Rating" id="csr3" value="3"><label for="csr3">★</label>
+              <input type="radio" name="Client Satisfaction Rating" id="csr2" value="2"><label for="csr2">★</label>
+              <input type="radio" name="Client Satisfaction Rating" id="csr1" value="1"><label for="csr1">★</label>
+            </div>
+            <div class="star-label">1 = Poor &nbsp;·&nbsp; 3 = Good &nbsp;·&nbsp; 5 = Excellent</div>
+          </div>
+          <textarea name="Client Satisfaction Comment" rows="2" placeholder="Mention specific client feedback received, any complaint or appreciation..."></textarea>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- B3: One thing differently -->
+        <div class="field">
+          <label>B3. One Thing I Did Differently That Helped the Firm <span class="req">*</span>
+            <span class="hint">A specific initiative, change, or action — not a general statement</span>
+          </label>
+          <textarea name="One Thing Done Differently" rows="3" placeholder="e.g. I created a checklist template for GSTR-9 reconciliation that reduced review time by 30% for the whole team..."></textarea>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- B4: AI Tools -->
+        <div class="field">
+          <label>B4. AI Tools Usage <span class="req">*</span>
+            <span class="hint">What AI tools have you used this year and how?</span>
+          </label>
+          <div style="margin-bottom:10px">
+            <label>Which AI tools did you use? (Select all that apply)</label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;">
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" name="AI_ChatGPT" value="ChatGPT"> ChatGPT</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" name="AI_Claude" value="Claude"> Claude (Anthropic)</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" name="AI_Copilot" value="Copilot"> MS Copilot</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" name="AI_Gemini" value="Gemini"> Gemini</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" name="AI_Other" value="Other"> Other</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;font-size:12px;cursor:pointer;margin:0"><input type="checkbox" name="AI_None" value="None"> None</label>
+            </div>
+          </div>
+          <textarea name="AI Tools Usage Description" rows="3" placeholder="Describe specifically how you used AI — e.g. used ChatGPT to draft reply notices, used Copilot to summarise GST circulars, built a prompt for GSTR reconciliation..."></textarea>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- B5: GST Sessions -->
+        <div class="field">
+          <label>B5. GST Knowledge Sessions Attended <span class="req">*</span>
+            <span class="hint">List all sessions — internal team sessions and external seminars/webinars</span>
+          </label>
+          <table class="sessions-table" id="sessionsTable">
+            <thead>
+              <tr>
+                <th style="width:40%">Session / Topic Name</th>
+                <th style="width:20%">Type</th>
+                <th style="width:20%">Organiser</th>
+                <th style="width:15%">Date</th>
+                <th style="width:5%"></th>
+              </tr>
+            </thead>
+            <tbody id="sessionRows">
+              <tr>
+                <td><input type="text" name="session_name_1" placeholder="e.g. GSTR-9 Masterclass"></td>
+                <td>
+                  <select name="session_type_1">
+                    <option value="">Type</option>
+                    <option>Internal</option>
+                    <option>External</option>
+                  </select>
+                </td>
+                <td><input type="text" name="session_org_1" placeholder="Organiser"></td>
+                <td><input type="date" name="session_date_1"></td>
+                <td><button type="button" onclick="removeRow(this)" style="background:none;border:none;color:#E8303A;cursor:pointer;font-size:16px;">×</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <button type="button" class="add-row-btn" onclick="addSessionRow()">+ Add another session</button>
+          <div style="margin-top:10px">
+            <label>Total sessions attended this year</label>
+            <input type="number" name="Total Sessions Attended" placeholder="e.g. 8" min="0" style="width:120px">
+          </div>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- B6-B8: Self Ratings -->
+        <div class="field">
+          <label>B6–B8. Skill Self-Ratings <span class="req">*</span></label>
+          <div class="mgr-skills">
+            <div class="skill-card">
+              <div class="skill-card-label">B6. GST Knowledge</div>
+              <div class="stars-wrap">
+                <input type="radio" name="GST Knowledge Rating" id="gk5" value="5"><label for="gk5">★</label>
+                <input type="radio" name="GST Knowledge Rating" id="gk4" value="4"><label for="gk4">★</label>
+                <input type="radio" name="GST Knowledge Rating" id="gk3" value="3"><label for="gk3">★</label>
+                <input type="radio" name="GST Knowledge Rating" id="gk2" value="2"><label for="gk2">★</label>
+                <input type="radio" name="GST Knowledge Rating" id="gk1" value="1"><label for="gk1">★</label>
+              </div>
+              <div class="star-label">1 = Basic &nbsp;·&nbsp; 5 = Expert</div>
+              <div style="margin-top:8px">
+                <input type="text" name="GST Knowledge Comment" placeholder="What area are you strongest in?">
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-label">B7. MS Office Skills</div>
+              <div class="stars-wrap">
+                <input type="radio" name="MS Office Rating" id="ms5" value="5"><label for="ms5">★</label>
+                <input type="radio" name="MS Office Rating" id="ms4" value="4"><label for="ms4">★</label>
+                <input type="radio" name="MS Office Rating" id="ms3" value="3"><label for="ms3">★</label>
+                <input type="radio" name="MS Office Rating" id="ms2" value="2"><label for="ms2">★</label>
+                <input type="radio" name="MS Office Rating" id="ms1" value="1"><label for="ms1">★</label>
+              </div>
+              <div class="star-label">1 = Basic &nbsp;·&nbsp; 5 = Advanced</div>
+              <div style="margin-top:8px">
+                <input type="text" name="MS Office Comment" placeholder="Excel / Word / PowerPoint strength?">
+              </div>
+            </div>
+            <div class="skill-card" style="grid-column: 1 / -1;">
+              <div class="skill-card-label">B8. Report Writing Skills</div>
+              <div class="stars-wrap">
+                <input type="radio" name="Report Writing Rating" id="rw5" value="5"><label for="rw5">★</label>
+                <input type="radio" name="Report Writing Rating" id="rw4" value="4"><label for="rw4">★</label>
+                <input type="radio" name="Report Writing Rating" id="rw3" value="3"><label for="rw3">★</label>
+                <input type="radio" name="Report Writing Rating" id="rw2" value="2"><label for="rw2">★</label>
+                <input type="radio" name="Report Writing Rating" id="rw1" value="1"><label for="rw1">★</label>
+              </div>
+              <div class="star-label">1 = Weak &nbsp;·&nbsp; 5 = Strong</div>
+              <div style="margin-top:8px">
+                <textarea name="Report Writing Comment" rows="2" placeholder="e.g. Comfortable drafting GST advisory notes, need to improve structuring of complex replies..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ SECTION C: AM Level ══ -->
+    <div class="section-card am-section" id="amSection">
+      <div class="section-header">
+        <div class="section-badge badge-red">C</div>
+        <div>
+          <div class="section-title">Work & Responsibility Review</div>
+          <div class="section-subtitle">Client handling, team ownership and case experience</div>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <!-- C1: Challenges -->
+        <div class="field">
+          <label>C1. Biggest Challenge Last Year & How You Solved It <span class="req">*</span>
+            <span class="hint">Be specific — what was the challenge, what did you do, what was the result?</span>
+          </label>
+          <textarea name="AM Biggest Challenge" rows="4" placeholder="Challenge: [describe the situation]&#10;What I did: [your specific actions]&#10;Outcome: [result / what you learned]"></textarea>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- C2: Team size -->
+        <div class="field">
+          <label>C2. Team You Are Leading <span class="req">*</span></label>
+          <div class="two-col">
+            <div>
+              <label>No. of team members currently reporting to you</label>
+              <input type="number" name="AM Team Size" placeholder="e.g. 4" min="0">
+            </div>
+            <div>
+              <label>Names of team members</label>
+              <textarea name="AM Team Members" rows="2" placeholder="e.g. Yogita, Swarangi, Angel..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- C3: Current issues -->
+        <div class="field">
+          <label>C3. Current Issues You Are Facing <span class="req">*</span>
+            <span class="hint">Operational, team, client, or knowledge gaps — be candid</span>
+          </label>
+          <textarea name="AM Current Issues" rows="3" placeholder="e.g. Difficulty in managing WFH team members / Certain GST refund categories are unclear / High volume of ad-hoc queries..."></textarea>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- C4: Case study -->
+        <div class="field">
+          <label>C4. Case Study — One Problem You Solved <span class="req">*</span>
+            <span class="hint">Pick one real case from this year. The richer the detail, the better.</span>
+          </label>
+          <div class="field">
+            <label>Client / Situation</label>
+            <input type="text" name="AM Case Client" placeholder="Client name or describe the situation (can be anonymous)">
+          </div>
+          <div class="field">
+            <label>The Problem</label>
+            <textarea name="AM Case Problem" rows="2" placeholder="What was the issue? What was at stake?"></textarea>
+          </div>
+          <div class="field">
+            <label>What You Did</label>
+            <textarea name="AM Case Action" rows="2" placeholder="What specific steps did you take? What was your approach?"></textarea>
+          </div>
+          <div class="field">
+            <label>Result & Learning</label>
+            <textarea name="AM Case Result" rows="2" placeholder="What was the outcome? What did you learn that you can apply next time?"></textarea>
+          </div>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- C5: Client capacity -->
+        <div class="field">
+          <label>C5. Client Handling Capacity <span class="req">*</span>
+            <span class="hint">Helps plan team structure and delegation for FY27</span>
+          </label>
+          <div class="capacity-grid">
+            <div class="cap-cell">
+              <label>Clients handled in FY26</label>
+              <input type="number" name="AM Clients FY26" id="clientsFY26" placeholder="e.g. 22" min="0">
+            </div>
+            <div class="cap-cell">
+              <label>Max I can handle (same team)</label>
+              <input type="number" name="AM Max Same Team" id="clientsMaxSame" placeholder="e.g. 28" min="0">
+            </div>
+            <div class="cap-cell">
+              <label>Max if 1 person added</label>
+              <input type="number" name="AM Max Plus One" id="clientsMaxPlus" placeholder="e.g. 35" min="0">
+            </div>
+          </div>
+          <div class="capacity-result" id="capacityResult" style="display:none">
+            Current load: <strong id="capCurrent">–</strong> clients &nbsp;·&nbsp;
+            Headroom (same team): <strong id="capHeadroom">–</strong> more &nbsp;·&nbsp;
+            With +1 hire: <strong id="capWithHire">–</strong> more
+          </div>
+          <div style="margin-top:10px">
+            <label>Comments on capacity</label>
+            <textarea name="AM Capacity Comments" rows="2" placeholder="Any context — e.g. some clients are high-maintenance, AI tools would help scale further..."></textarea>
+          </div>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- C6: AI for repetitive tasks -->
+        <div class="field">
+          <label>C6. AI Usage for Repetitive Tasks <span class="req">*</span></label>
+          <div class="two-col" style="margin-bottom:10px">
+            <div>
+              <label>% of your repetitive tasks where AI is now helping</label>
+              <select name="AM AI Repetitive Percent">
+                <option value="">Select range</option>
+                <option>0% — Not using AI yet</option>
+                <option>1–10% — Just started</option>
+                <option>11–25% — Some tasks automated</option>
+                <option>26–50% — Meaningfully integrated</option>
+                <option>51–75% — Heavy usage</option>
+                <option>76–100% — Fully AI-assisted</option>
+              </select>
+            </div>
+            <div>
+              <label>Rate your AI adoption maturity</label>
+              <div class="stars-wrap">
+                <input type="radio" name="AM AI Maturity" id="ai5" value="5"><label for="ai5">★</label>
+                <input type="radio" name="AM AI Maturity" id="ai4" value="4"><label for="ai4">★</label>
+                <input type="radio" name="AM AI Maturity" id="ai3" value="3"><label for="ai3">★</label>
+                <input type="radio" name="AM AI Maturity" id="ai2" value="2"><label for="ai2">★</label>
+                <input type="radio" name="AM AI Maturity" id="ai1" value="1"><label for="ai1">★</label>
+              </div>
+            </div>
+          </div>
+          <textarea name="AM AI Repetitive Description" rows="2" placeholder="e.g. Use ChatGPT to draft demand replies, auto-format reconciliation data in Excel using Copilot..."></textarea>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- C7: Billable work -->
+        <div class="field">
+          <label>C7. Billable Work Done Last Year <span class="req">*</span></label>
+          <div class="two-col">
+            <div>
+              <label>Total billing attributed to your work (₹)</label>
+              <input type="text" name="AM Billable Amount" placeholder="e.g. ₹18,00,000">
+            </div>
+            <div>
+              <label>No. of assignments / matters handled</label>
+              <input type="number" name="AM Assignments Count" placeholder="e.g. 34" min="0">
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <label>Key assignments / notable work done</label>
+            <textarea name="AM Billable Details" rows="2" placeholder="e.g. GSTR-9 for 12 clients, 3 GST dept audit matters, 5 refund applications..."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ SECTION D: Manager Level ══ -->
+    <div class="section-card mgr-section" id="mgrSection">
+      <div class="section-header">
+        <div class="section-badge badge-yellow">D</div>
+        <div>
+          <div class="section-title">Practice Growth & Leadership</div>
+          <div class="section-subtitle">Business development, team development and year-ahead planning</div>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <!-- D1: Client escalation -->
+        <div class="field">
+          <label>D1. Client Escalation Handling <span class="req">*</span></label>
+          <div class="two-col" style="margin-bottom:10px">
+            <div>
+              <label>Rate yourself on handling client escalations</label>
+              <div class="stars-wrap">
+                <input type="radio" name="Mgr Escalation Rating" id="esc5" value="5"><label for="esc5">★</label>
+                <input type="radio" name="Mgr Escalation Rating" id="esc4" value="4"><label for="esc4">★</label>
+                <input type="radio" name="Mgr Escalation Rating" id="esc3" value="3"><label for="esc3">★</label>
+                <input type="radio" name="Mgr Escalation Rating" id="esc2" value="2"><label for="esc2">★</label>
+                <input type="radio" name="Mgr Escalation Rating" id="esc1" value="1"><label for="esc1">★</label>
+              </div>
+            </div>
+            <div>
+              <label>No. of escalations handled this year</label>
+              <input type="number" name="Mgr Escalations Count" placeholder="e.g. 5" min="0">
+            </div>
+          </div>
+          <textarea name="Mgr Escalation Details" rows="2" placeholder="Describe 1–2 escalation situations and how you resolved them..."></textarea>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- D2: Sales / Client farming -->
+        <div class="field">
+          <label>D2. New Business / Client Farming <span class="req">*</span>
+            <span class="hint">Any client you brought in or expanded — list name and revenue</span>
+          </label>
+          <table class="sales-table" id="salesTable">
+            <thead>
+              <tr>
+                <th style="width:35%">Client Name</th>
+                <th style="width:25%">Type</th>
+                <th style="width:25%">Revenue Secured (₹)</th>
+                <th style="width:15%"></th>
+              </tr>
+            </thead>
+            <tbody id="salesRows">
+              <tr>
+                <td><input type="text" name="sales_client_1" placeholder="Client name"></td>
+                <td>
+                  <select name="sales_type_1">
+                    <option value="">Select</option>
+                    <option>New Client</option>
+                    <option>Wallet Share Expansion</option>
+                    <option>Fee Increase</option>
+                  </select>
+                </td>
+                <td><input type="text" name="sales_revenue_1" placeholder="₹ amount"></td>
+                <td><button type="button" onclick="removeRow(this)" style="background:none;border:none;color:#E8303A;cursor:pointer;font-size:16px;">×</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <button type="button" class="add-row-btn" onclick="addSalesRow()">+ Add another client</button>
+          <div style="margin-top:10px">
+            <label>Total new revenue generated / secured (₹)</label>
+            <input type="text" name="Mgr Total Sales Revenue" placeholder="e.g. ₹4,50,000">
+          </div>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- D3: Sessions delivered -->
+        <div class="field">
+          <label>D3. Sessions Delivered — Target vs Actual <span class="req">*</span></label>
+          <div style="overflow-x:auto">
+            <table class="sessions-table">
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>Target (No.)</th>
+                  <th>Delivered (No.)</th>
+                  <th>Topic(s) Covered</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:6px 12px;font-size:12px;font-weight:600;color:var(--navy)">Internal Team</td>
+                  <td><input type="number" name="Mgr Sessions Internal Target" placeholder="0" min="0"></td>
+                  <td><input type="number" name="Mgr Sessions Internal Delivered" placeholder="0" min="0"></td>
+                  <td><input type="text" name="Mgr Sessions Internal Topics" placeholder="Topics covered"></td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 12px;font-size:12px;font-weight:600;color:var(--navy)">Firm / Office Level</td>
+                  <td><input type="number" name="Mgr Sessions Firm Target" placeholder="0" min="0"></td>
+                  <td><input type="number" name="Mgr Sessions Firm Delivered" placeholder="0" min="0"></td>
+                  <td><input type="text" name="Mgr Sessions Firm Topics" placeholder="Topics covered"></td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 12px;font-size:12px;font-weight:600;color:var(--navy)">Client Level</td>
+                  <td><input type="number" name="Mgr Sessions Client Target" placeholder="0" min="0"></td>
+                  <td><input type="number" name="Mgr Sessions Client Delivered" placeholder="0" min="0"></td>
+                  <td><input type="text" name="Mgr Sessions Client Topics" placeholder="Topics covered"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- D4: Goals for this FY -->
+        <div class="field">
+          <label>D4. Goals for FY 2026–27 — Initiative, Measure & Deadline <span class="req">*</span>
+            <span class="hint">Use specific verbs (launch, hire, reduce, sign). No vague goals.</span>
+          </label>
+          <table class="sessions-table" id="goalsTable">
+            <thead>
+              <tr>
+                <th style="width:35%">Initiative / Goal</th>
+                <th style="width:30%">How to Measure Success</th>
+                <th style="width:20%">Deadline</th>
+                <th style="width:15%"></th>
+              </tr>
+            </thead>
+            <tbody id="goalRows">
+              <tr>
+                <td><input type="text" name="goal_initiative_1" placeholder="e.g. Build AI GSTR-9 checklist tool"></td>
+                <td><input type="text" name="goal_measure_1" placeholder="e.g. Tool live, 10 clients using it"></td>
+                <td><input type="date" name="goal_deadline_1"></td>
+                <td><button type="button" onclick="removeRow(this)" style="background:none;border:none;color:#E8303A;cursor:pointer;font-size:16px;">×</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <button type="button" class="add-row-btn" onclick="addGoalRow()">+ Add another goal</button>
+        </div>
+
+        <hr class="field-divider">
+
+        <!-- D5: Managerial skills -->
+        <div class="field">
+          <label>D5. Managerial Skills Self-Rating</label>
+          <div class="mgr-skills">
+            <div class="skill-card">
+              <div class="skill-card-label">Team Delegation</div>
+              <div class="stars-wrap">
+                <input type="radio" name="Mgr Delegation Rating" id="del5" value="5"><label for="del5">★</label>
+                <input type="radio" name="Mgr Delegation Rating" id="del4" value="4"><label for="del4">★</label>
+                <input type="radio" name="Mgr Delegation Rating" id="del3" value="3"><label for="del3">★</label>
+                <input type="radio" name="Mgr Delegation Rating" id="del2" value="2"><label for="del2">★</label>
+                <input type="radio" name="Mgr Delegation Rating" id="del1" value="1"><label for="del1">★</label>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-label">Team Communication</div>
+              <div class="stars-wrap">
+                <input type="radio" name="Mgr Communication Rating" id="com5" value="5"><label for="com5">★</label>
+                <input type="radio" name="Mgr Communication Rating" id="com4" value="4"><label for="com4">★</label>
+                <input type="radio" name="Mgr Communication Rating" id="com3" value="3"><label for="com3">★</label>
+                <input type="radio" name="Mgr Communication Rating" id="com2" value="2"><label for="com2">★</label>
+                <input type="radio" name="Mgr Communication Rating" id="com1" value="1"><label for="com1">★</label>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-label">Deadline Management</div>
+              <div class="stars-wrap">
+                <input type="radio" name="Mgr Deadline Rating" id="ddl5" value="5"><label for="ddl5">★</label>
+                <input type="radio" name="Mgr Deadline Rating" id="ddl4" value="4"><label for="ddl4">★</label>
+                <input type="radio" name="Mgr Deadline Rating" id="ddl3" value="3"><label for="ddl3">★</label>
+                <input type="radio" name="Mgr Deadline Rating" id="ddl2" value="2"><label for="ddl2">★</label>
+                <input type="radio" name="Mgr Deadline Rating" id="ddl1" value="1"><label for="ddl1">★</label>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-label">People Development</div>
+              <div class="stars-wrap">
+                <input type="radio" name="Mgr People Dev Rating" id="pd5" value="5"><label for="pd5">★</label>
+                <input type="radio" name="Mgr People Dev Rating" id="pd4" value="4"><label for="pd4">★</label>
+                <input type="radio" name="Mgr People Dev Rating" id="pd3" value="3"><label for="pd3">★</label>
+                <input type="radio" name="Mgr People Dev Rating" id="pd2" value="2"><label for="pd2">★</label>
+                <input type="radio" name="Mgr People Dev Rating" id="pd1" value="1"><label for="pd1">★</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ SECTION E: Final ══ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-badge badge-green">E</div>
+        <div>
+          <div class="section-title">Overall Self-Assessment</div>
+          <div class="section-subtitle">Final rating and comments</div>
+        </div>
+        <div class="role-tags"><span class="role-tag tag-all">All Levels</span></div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>E1. Overall Self-Rating for FY 2026–27 <span class="req">*</span></label>
+          <div class="stars-wrap">
+            <input type="radio" name="Overall Rating" id="ov5" value="5"><label for="ov5">★</label>
+            <input type="radio" name="Overall Rating" id="ov4" value="4"><label for="ov4">★</label>
+            <input type="radio" name="Overall Rating" id="ov3" value="3"><label for="ov3">★</label>
+            <input type="radio" name="Overall Rating" id="ov2" value="2"><label for="ov2">★</label>
+            <input type="radio" name="Overall Rating" id="ov1" value="1"><label for="ov1">★</label>
+          </div>
+          <div class="star-label">1 = Below expectations &nbsp;·&nbsp; 3 = Met expectations &nbsp;·&nbsp; 5 = Exceeded expectations</div>
+        </div>
+        <hr class="field-divider">
+        <div class="field">
+          <label>E2. What I Want to Achieve Next Year <span class="req">*</span></label>
+          <textarea name="Next Year Goals" rows="3" placeholder="Your personal goals for FY 2027-28 — skills, career, responsibilities..."></textarea>
+        </div>
+        <hr class="field-divider">
+        <div class="field">
+          <label>E3. How My Reporting Manager Can Support Me</label>
+          <textarea name="Support Needed" rows="2" placeholder="e.g. Need more exposure to litigation matters / Would like to attend external GST seminars / Need clarity on career path..."></textarea>
+        </div>
+        <hr class="field-divider">
+        <div class="field">
+          <label>E4. Comments for Promotion / Increment</label>
+          <textarea name="Promotion Increment Comment" rows="2" placeholder="State your case — be specific about what you've delivered and what you expect..."></textarea>
+        </div>
+        <hr class="field-divider">
+        <div class="field">
+          <label>E5. Any Other Comments</label>
+          <textarea name="Other Comments" rows="2" placeholder="Anything else you'd like CA Vishal K Singh to know..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-wrap">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Self Assessment →</button>
+      <p style="font-size:11px;color:var(--subtext);margin-top:12px">Your response will be saved to the ATMS IDT practice records.</p>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbxlu_J3iXP56aH9LPZ2VVaaPig5JX5i8pcau7JSwybfhg-3NtJoWRgI2ztDhx_ZbYlp9Q/exec";
+
+  // ── Role visibility ──
+  document.querySelectorAll('input[name="Level"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const val = this.value;
+      document.querySelectorAll('.am-section').forEach(el => {
+        el.style.display = (val === 'AM' || val === 'Manager') ? 'block' : 'none';
+      });
+      document.querySelectorAll('.mgr-section').forEach(el => {
+        el.style.display = (val === 'Manager') ? 'block' : 'none';
+      });
+      updateProgress();
+    });
+  });
+
+  // ── Session rows ──
+  let sessionCount = 1;
+  function addSessionRow() {
+    sessionCount++;
+    const tbody = document.getElementById('sessionRows');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="text" name="session_name_${sessionCount}" placeholder="Session / topic name"></td>
+      <td><select name="session_type_${sessionCount}"><option value="">Type</option><option>Internal</option><option>External</option></select></td>
+      <td><input type="text" name="session_org_${sessionCount}" placeholder="Organiser"></td>
+      <td><input type="date" name="session_date_${sessionCount}"></td>
+      <td><button type="button" onclick="removeRow(this)" style="background:none;border:none;color:#E8303A;cursor:pointer;font-size:16px;">×</button></td>`;
+    tbody.appendChild(tr);
+  }
+
+  // ── Sales rows ──
+  let salesCount = 1;
+  function addSalesRow() {
+    salesCount++;
+    const tbody = document.getElementById('salesRows');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="text" name="sales_client_${salesCount}" placeholder="Client name"></td>
+      <td><select name="sales_type_${salesCount}"><option value="">Select</option><option>New Client</option><option>Wallet Share Expansion</option><option>Fee Increase</option></select></td>
+      <td><input type="text" name="sales_revenue_${salesCount}" placeholder="₹ amount"></td>
+      <td><button type="button" onclick="removeRow(this)" style="background:none;border:none;color:#E8303A;cursor:pointer;font-size:16px;">×</button></td>`;
+    tbody.appendChild(tr);
+  }
+
+  // ── Goal rows ──
+  let goalCount = 1;
+  function addGoalRow() {
+    goalCount++;
+    const tbody = document.getElementById('goalRows');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="text" name="goal_initiative_${goalCount}" placeholder="Initiative / goal"></td>
+      <td><input type="text" name="goal_measure_${goalCount}" placeholder="Success measure"></td>
+      <td><input type="date" name="goal_deadline_${goalCount}"></td>
+      <td><button type="button" onclick="removeRow(this)" style="background:none;border:none;color:#E8303A;cursor:pointer;font-size:16px;">×</button></td>`;
+    tbody.appendChild(tr);
+  }
+
+  function removeRow(btn) {
+    btn.closest('tr').remove();
+  }
+
+  // ── Capacity auto-calc ──
+  ['clientsFY26','clientsMaxSame','clientsMaxPlus'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateCapacity);
+  });
+  function updateCapacity() {
+    const curr = parseInt(document.getElementById('clientsFY26').value) || 0;
+    const maxSame = parseInt(document.getElementById('clientsMaxSame').value) || 0;
+    const maxPlus = parseInt(document.getElementById('clientsMaxPlus').value) || 0;
+    const result = document.getElementById('capacityResult');
+    if (curr > 0 || maxSame > 0 || maxPlus > 0) {
+      result.style.display = 'block';
+      document.getElementById('capCurrent').textContent = curr;
+      document.getElementById('capHeadroom').textContent = maxSame > curr ? '+' + (maxSame - curr) : '0';
+      document.getElementById('capWithHire').textContent = maxPlus > curr ? '+' + (maxPlus - curr) : '0';
+    }
+  }
+
+  // ── Progress bar ──
+  function updateProgress() {
+    const form = document.getElementById('appraisalForm');
+    const required = form.querySelectorAll('[required]');
+    let filled = 0;
+    required.forEach(el => {
+      if (el.type === 'radio') {
+        const group = form.querySelectorAll(`[name="${el.name}"]`);
+        const checked = [...group].some(r => r.checked);
+        if (checked) filled++;
+      } else if (el.value.trim()) filled++;
+    });
+    const pct = Math.round((filled / required.length) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = pct + '% complete';
+  }
+
+  document.getElementById('appraisalForm').addEventListener('input', updateProgress);
+
+  // ── Form submit ──
+  document.getElementById('appraisalForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Basic validation
+    const empName = document.getElementById('empName').value.trim();
+    const level = document.querySelector('input[name="Level"]:checked');
+    let valid = true;
+
+    if (!empName) {
+      document.getElementById('err-empName').style.display = 'block';
+      document.getElementById('empName').classList.add('invalid');
+      valid = false;
+    } else {
+      document.getElementById('err-empName').style.display = 'none';
+      document.getElementById('empName').classList.remove('invalid');
+    }
+
+    if (!level) {
+      document.getElementById('err-level').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('err-level').style.display = 'none';
+    }
+
+    if (!valid) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    // Collect all form data
+    const formData = {};
+    const form = this;
+
+    // Standard inputs
+    form.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], textarea').forEach(el => {
+      if (el.name) formData[el.name] = el.value;
+    });
+
+    // Selects
+    form.querySelectorAll('select').forEach(el => {
+      if (el.name) formData[el.name] = el.value;
+    });
+
+    // Radio buttons
+    const radioGroups = {};
+    form.querySelectorAll('input[type="radio"]').forEach(el => {
+      if (!radioGroups[el.name]) radioGroups[el.name] = '';
+      if (el.checked) radioGroups[el.name] = el.value;
+    });
+    Object.assign(formData, radioGroups);
+
+    // Checkboxes (AI tools)
+    const aiTools = [];
+    form.querySelectorAll('input[type="checkbox"]:checked').forEach(el => {
+      aiTools.push(el.value);
+    });
+    formData['AI Tools Selected'] = aiTools.join(', ');
+
+    // Add timestamp and level
+    formData['Submission Timestamp'] = new Date().toLocaleString('en-IN');
+
+    // Use hidden iframe POST — most reliable method with Google Apps Script
+    const iframe = document.createElement('iframe');
+    iframe.name = 'hidden_iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    const hiddenForm = document.createElement('form');
+    hiddenForm.method = 'POST';
+    hiddenForm.action = SHEET_URL;
+    hiddenForm.target = 'hidden_iframe';
+    hiddenForm.style.display = 'none';
+
+    Object.entries(formData).forEach(([k, v]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = k;
+      input.value = v;
+      hiddenForm.appendChild(input);
+    });
+
+    document.body.appendChild(hiddenForm);
+
+    iframe.onload = function() {
+      document.getElementById('appraisalForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('progressLabel').textContent = '100% complete';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.removeChild(hiddenForm);
+    };
+
+    hiddenForm.submit();
+  });
+</script>
+</body>
+</html>
